@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>anoufie | донат</title>
+  <style>
+    body { margin: 0; min-height: 100vh; font-family: sans-serif; color: #fff; text-align: center;
+           background: #111 url("banner.jpg") center / cover fixed; }
+    main { max-width: 360px; margin: 0 auto; padding: 32px 16px; }
+    .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; }
+    h1, p { text-shadow: 0 2px 6px #000; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0;
+           padding: 14px; border-radius: 12px; background: #7c3aed; color: #fff; text-decoration: none; font-size: 18px; }
+    .btn img { width: 24px; height: 24px; border-radius: 4px; }
+    #qr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .card { background: #fff; color: #000; border-radius: 12px; padding: 12px; font-size: 14px; }
+    .card img, .card canvas { max-width: 100%; margin: 0 auto 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="avatar" src="avatar.jpg" alt="аватар">
+    <h1>anoufie</h1>
+    <p>Выберите, где поддержать</p>
+
+    <a class="btn" href="https://ссылка-1">Сайт 1</a>
+    <a class="btn" href="https://ссылка-2">Сайт 2</a>
+    <a class="btn" href="https://ссылка-3">Сайт 3</a>
+    <a class="btn" href="https://ссылка-4">Сайт 4</a>
+
+    <div id="qr"></div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    document.querySelectorAll(".btn").forEach(function (btn) {
+      var name = btn.textContent;
+
+      var icon = document.createElement("img");
+      icon.src = "https://www.google.com/s2/favicons?sz=64&domain=" + new URL(btn.href).hostname;
+      icon.alt = "";
+      btn.prepend(icon);
+
+      var card = document.createElement("div");
+      card.className = "card";
+      document.getElementById("qr").append(card);
+      new QRCode(card, { text: btn.href, width: 130, height: 130, correctLevel: QRCode.CorrectLevel.M });
+      card.append(name);
+    });
+  </script>
+</body>
+</html>
