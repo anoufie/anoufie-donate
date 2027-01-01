@@ -24,10 +24,10 @@
     <h1>anoufie</h1>
     <p>Выберите, где поддержать</p>
 
-    <a class="btn" href="https://ссылка-1">Сайт 1</a>
-    <a class="btn" href="https://ссылка-2">Сайт 2</a>
-    <a class="btn" href="https://ссылка-3">Сайт 3</a>
-    <a class="btn" href="https://ссылка-4">Сайт 4</a>
+    <a class="btn" href="https://donatello.to/anoufie">Donatello</a>
+    <a class="btn" href="donatepay.ru/don/anoufie">DonatePay</a>
+    <a class="btn" href="https://www.donationalerts.com/r/anoufie">DonationAlerts</a>
+    <a class="btn" href="https://steamcommunity.com/tradeoffer/new/?partner=445850179&token=UzoiVj8D">SteamTrade</a>
 
     <div id="qr"></div>
   </main>
